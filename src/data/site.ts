@@ -18,7 +18,7 @@ export const site = {
     bholessh: "bholessh@agastya.com",
   },
   pillars: "Land • Investment • Growth",
-  phone: "+91 97643 11951",
+  phone: "+91 95271 31666",
   address:
     "The Imperio Gateway, B Wing, Office No. 224 & 225, Nashik Phata, Kasarwadi, Pune – 411034",
   copyrightYear: 2026,
