@@ -34,7 +34,7 @@ export default function Header() {
     <header
       className={`sticky top-0 z-50 bg-white transition-shadow ${scrolled ? "shadow-md" : "shadow-sm"}`}
     >
-      <div className="container-x flex h-20 items-center justify-between">
+      <div className="container-x flex h-24 items-center justify-between">
         <Link href="/" aria-label="Agastya home">
           <Logo />
         </Link>
@@ -96,7 +96,7 @@ export default function Header() {
 
       {/* Mobile nav */}
       {open && (
-        <nav className="max-h-[calc(100vh-5rem)] overflow-y-auto border-t bg-white lg:hidden" aria-label="Mobile">
+        <nav className="max-h-[calc(100vh-6rem)] overflow-y-auto border-t bg-white lg:hidden" aria-label="Mobile">
           <ul className="container-x py-3">
             {nav.map((item) => (
               <li key={item.label} className="border-b last:border-0">

@@ -8,7 +8,7 @@ export default function Footer() {
     <footer className="bg-brand-deep text-white/80">
       <div className="container-x grid gap-10 py-16 sm:grid-cols-2 lg:grid-cols-4">
         <div>
-          <Logo light />
+          <Logo light className="h-24 w-auto" />
           <p className="mt-5 text-sm leading-relaxed">{site.description}</p>
         </div>
 

@@ -14,7 +14,7 @@ export default function HeroSlider() {
   }, []);
 
   return (
-    <section className="relative h-[calc(100vh-5rem)] min-h-[520px] overflow-hidden bg-brand-deep">
+    <section className="relative h-[calc(100vh-6rem)] min-h-[520px] overflow-hidden bg-brand-deep">
       {heroSlides.map((s, idx) => (
         <div
           key={s.title}

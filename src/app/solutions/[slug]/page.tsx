@@ -38,7 +38,7 @@ export default async function SolutionPage({ params }: PageProps<"/solutions/[sl
               ))}
             </div>
           </div>
-          <aside className="h-fit space-y-6 lg:sticky lg:top-28">
+          <aside className="h-fit space-y-6 lg:sticky lg:top-32">
             <div className="rounded-2xl bg-brand-light p-6">
               <h3 className="mb-4 font-semibold">Our Solutions</h3>
               <ul className="space-y-1">
