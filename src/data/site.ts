@@ -11,8 +11,8 @@ export const site = {
   name: "Agastya",
   legalName: "Agastya",
   tagline: "Build with Trust",
-  domain: "agastya.com",
-  url: "https://agastya.com",
+  domain: "agastyacorp.com",
+  url: "https://www.agastyacorp.com",
   emails: {
     director: "director@agastya.com",
     bholessh: "bholessh@agastya.com",
