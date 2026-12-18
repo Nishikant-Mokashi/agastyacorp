@@ -7,11 +7,13 @@ export const metadata: Metadata = { title: "Contact Us" };
 
 export default function ContactPage() {
   const cards = [
-    { label: "Director", value: site.emails.director, href: `mailto:${site.emails.director}` },
-    { label: "Enquiries", value: site.emails.bholessh, href: `mailto:${site.emails.bholessh}` },
+    { label: "Director – Bholessh Jadhav", value: site.emails.director, href: `mailto:${site.emails.director}` },
+    { label: "Email", value: site.emails.bholessh, href: `mailto:${site.emails.bholessh}` },
     { label: "Website", value: `www.${site.domain}`, href: site.url },
     ...(site.phone ? [{ label: "Phone", value: site.phone, href: `tel:${site.phone.replace(/\s/g, "")}` }] : []),
-    ...(site.address ? [{ label: "Office", value: site.address }] : []),
+    ...(site.address
+      ? [{ label: "Office", value: site.address, href: `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(site.address)}` }]
+      : []),
   ];
 
   return (

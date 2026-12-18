@@ -58,7 +58,7 @@ export default function Footer() {
               </li>
             )}
             <li>
-              <span className="block text-white/60">Director</span>
+              <span className="block text-white/60">Bholessh Jadhav, Director</span>
               <a href={`mailto:${site.emails.director}`} className="hover:text-white">
                 {site.emails.director}
               </a>
@@ -81,7 +81,7 @@ export default function Footer() {
       <div className="border-t border-white/10">
         <div className="container-x flex flex-col items-center justify-between gap-2 py-5 text-xs sm:flex-row">
           <p>© {site.copyrightYear} {site.legalName}. All rights reserved.</p>
-          <p className="tracking-[0.25em] uppercase text-white/60">{site.tagline}</p>
+          <p className="tracking-[0.25em] uppercase text-white/60">{site.tagline} · {site.pillars}</p>
         </div>
       </div>
     </footer>

@@ -17,12 +17,13 @@ export const site = {
     director: "director@agastya.com",
     bholessh: "bholessh@agastya.com",
   },
-  // PLACEHOLDER — fill in when available; empty strings are hidden on the site.
-  phone: "",
-  address: "",
+  pillars: "Land • Investment • Growth",
+  phone: "+91 97643 11951",
+  address:
+    "The Imperio Gateway, B Wing, Office No. 224 & 225, Nashik Phata, Kasarwadi, Pune – 411034",
   copyrightYear: 2026,
   description:
-    "Agastya develops Grade A warehousing, logistics parks and built-to-suit industrial facilities — planned, engineered and delivered end-to-end, built with trust.",
+    "Agastya is a Pune-based land, investment and industrial development company — offering industrial plots, Grade A warehousing and built-to-suit facilities in the Chakan belt, built with trust.",
 };
 
 export type NavItem = { label: string; href: string; children?: NavItem[] };
@@ -62,7 +63,7 @@ export const nav: NavItem[] = [
 export const heroSlides = [
   {
     title: "Grade A Warehousing, Built with Trust",
-    subtitle: "Future-ready logistics and industrial spaces across India",
+    subtitle: "Future-ready industrial and logistics spaces in Pune's Chakan belt",
     image: img("1586528116311-ad8dd3c8310d"),
   },
   {
@@ -80,7 +81,7 @@ export const heroSlides = [
 export const about = {
   heading: "Agastya",
   intro:
-    "Agastya is an industrial and logistics real-estate developer focused on one promise — Build with Trust. We acquire, plan, design and deliver Grade A warehousing and industrial facilities for businesses that need dependable, compliant and efficient space to grow.",
+    "Agastya is a Pune-based industrial real-estate company focused on one promise — Build with Trust. Working across Land, Investment and Growth, we help businesses and investors secure industrial plots and build Grade A warehousing and manufacturing facilities in the Chakan industrial belt.",
   more:
     "From land identification and approvals to engineering, construction and facility management, our integrated team takes ownership of every stage. Transparent processes, quality construction and long-term partnerships are at the core of how we work.",
   image: img("1553413077-190dd305871c", 1200),
@@ -165,26 +166,41 @@ export const stats = [
   { value: 5, suffix: "+", label: "Million sq ft\nunder development" },
   { value: 50, suffix: "+", label: "Passionate\nprofessionals" },
   { value: 10, suffix: "+", label: "Years of\nexperience" },
-  { value: 3, suffix: "", label: "Offices\nacross India" },
+  { value: 1, suffix: "", label: "Office in\nPune" },
 ];
 
 export type Park = {
   name: string;
   state: string;
+  location: string;
   area: string;
-  status: "Operational" | "Under Development" | "Upcoming";
+  status: "Operational" | "Under Development" | "Upcoming" | "Plots Available";
+  highlights: string[];
   lat: number;
   lng: number;
 };
 
-// PLACEHOLDER parks — replace with Agastya's actual locations.
+// Agastya's presence is in Pune (Chakan) only.
+// Details from public listings for Balaji Industrial Park, Kuruli (Chakan) — confirm before launch.
 export const parks: Park[] = [
-  { name: "Agastya Logistics Park – Chakan", state: "Maharashtra", area: "5 lakh sq ft", status: "Operational", lat: 18.7606, lng: 73.8636 },
-  { name: "Agastya Industrial Park – Purandar", state: "Maharashtra", area: "8 lakh sq ft", status: "Under Development", lat: 18.2858, lng: 74.0217 },
-  { name: "Agastya Logistics Park – Bhiwandi", state: "Maharashtra", area: "4 lakh sq ft", status: "Upcoming", lat: 19.2813, lng: 73.0483 },
-  { name: "Agastya Logistics Park – Hosur", state: "Tamil Nadu", area: "3 lakh sq ft", status: "Upcoming", lat: 12.7409, lng: 77.8253 },
-  { name: "Agastya Industrial Park – Sanand", state: "Gujarat", area: "6 lakh sq ft", status: "Upcoming", lat: 22.9919, lng: 72.3814 },
+  {
+    name: "Balaji Industrial Park – Kuruli, Chakan",
+    state: "Pune, Maharashtra",
+    location: "Kuruli, Chakan, Pune",
+    area: "Plots of 11,000 – 40,000 sq ft",
+    status: "Plots Available",
+    highlights: [
+      "Approx. 500 m from the Pune–Nashik Highway",
+      "In the Chakan industrial belt, near Chakan MIDC",
+      "Industrial plots for manufacturing and warehousing",
+      "Close to major auto & engineering manufacturers",
+    ],
+    lat: 18.7805,
+    lng: 73.8445,
+  },
 ];
+
+export const mapView = { center: [18.76, 73.86] as [number, number], zoom: 11 };
 
 export const sectors = [
   {
@@ -222,9 +238,14 @@ export const impact = {
 };
 
 export const team = [
-  // PLACEHOLDER — replace names/roles/photos when shared.
-  { name: "Director", role: "Director", email: site.emails.director },
-  { name: "Bholessh", role: "Leadership Team", email: site.emails.bholessh },
+  {
+    name: "Bholessh Jadhav",
+    role: "Director",
+    email: site.emails.director,
+    altEmail: site.emails.bholessh,
+    phone: site.phone,
+    photo: "/team/bholessh-jadhav.jpg",
+  },
 ];
 
 export const images = {

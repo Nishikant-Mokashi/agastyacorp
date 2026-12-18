@@ -40,12 +40,19 @@ export default function ParksNetwork({ showCta = true }: { showCta?: boolean }) 
                 {isOpen && (
                   <ul className="space-y-2 pb-5">
                     {list.map((p) => (
-                      <li key={p.name} className="flex items-center justify-between rounded-lg bg-white/10 px-4 py-3 text-sm text-white">
-                        <span>
-                          <span className="block font-medium">{p.name}</span>
-                          <span className="text-white/70">{p.area}</span>
-                        </span>
-                        <span className="rounded-full bg-white px-3 py-1 text-xs font-medium text-brand">{p.status}</span>
+                      <li key={p.name} className="rounded-lg bg-white/10 px-4 py-4 text-sm text-white">
+                        <div className="flex items-start justify-between gap-3">
+                          <span>
+                            <span className="block font-medium">{p.name}</span>
+                            <span className="text-white/70">{p.area}</span>
+                          </span>
+                          <span className="shrink-0 rounded-full bg-white px-3 py-1 text-xs font-medium text-brand">{p.status}</span>
+                        </div>
+                        <ul className="mt-3 space-y-1 text-white/80">
+                          {p.highlights.map((h) => (
+                            <li key={h}>• {h}</li>
+                          ))}
+                        </ul>
                       </li>
                     ))}
                   </ul>

@@ -2,13 +2,13 @@
 
 import "leaflet/dist/leaflet.css";
 import { CircleMarker, MapContainer, TileLayer, Tooltip } from "react-leaflet";
-import type { Park } from "@/data/site";
+import { mapView, type Park } from "@/data/site";
 
 export default function ParksMap({ parks, active }: { parks: Park[]; active?: string | null }) {
   return (
     <MapContainer
-      center={[20.5, 76.5]}
-      zoom={5}
+      center={mapView.center}
+      zoom={mapView.zoom}
       scrollWheelZoom={false}
       className="h-full w-full"
       attributionControl
