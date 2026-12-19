@@ -2,70 +2,58 @@
 
 import dynamic from "next/dynamic";
 import Link from "next/link";
-import { useState } from "react";
+import Reveal from "./Reveal";
 import { parks } from "@/data/site";
 
 const ParksMap = dynamic(() => import("./ParksMap"), {
   ssr: false,
-  loading: () => <div className="h-full w-full animate-pulse bg-white/10" />,
+  loading: () => <div className="h-full w-full animate-pulse bg-white/5" />,
 });
 
+/** Featured project beside a monochrome map with a pulsing gold pin. */
 export default function ParksNetwork({ showCta = true }: { showCta?: boolean }) {
-  const states = [...new Set(parks.map((p) => p.state))];
-  const [open, setOpen] = useState<string | null>(states[0] ?? null);
-
   return (
-    <div className="grid items-start gap-10 lg:grid-cols-2">
-      <div className="h-[420px] overflow-hidden rounded-2xl border-4 border-white/20 shadow-2xl lg:h-[520px]">
-        <ParksMap parks={parks} active={open} />
-      </div>
+    <div className="grid items-center gap-12 lg:grid-cols-[1.15fr_1fr] lg:gap-16">
+      <Reveal variant="mask" className="h-[420px] overflow-hidden rounded-2xl lg:h-[560px]">
+        <ParksMap parks={parks} />
+      </Reveal>
+
       <div>
-        <h2 className="mb-8 text-3xl font-bold text-white md:text-4xl">Our Projects</h2>
-        <ul className="divide-y divide-white/20 border-y border-white/20">
-          {states.map((s) => {
-            const list = parks.filter((p) => p.state === s);
-            const isOpen = open === s;
-            return (
-              <li key={s}>
-                <button
-                  onClick={() => setOpen(isOpen ? null : s)}
-                  className="flex w-full items-center justify-between py-4 text-left text-lg font-medium text-white"
-                  aria-expanded={isOpen}
-                >
-                  {s} ({list.length})
-                  <svg className={`h-5 w-5 transition-transform ${isOpen ? "rotate-180" : ""}`} viewBox="0 0 20 20" fill="currentColor">
-                    <path d="M5.3 7.3a1 1 0 0 1 1.4 0L10 10.6l3.3-3.3a1 1 0 1 1 1.4 1.4l-4 4a1 1 0 0 1-1.4 0l-4-4a1 1 0 0 1 0-1.4Z" />
-                  </svg>
-                </button>
-                {isOpen && (
-                  <ul className="space-y-2 pb-5">
-                    {list.map((p) => (
-                      <li key={p.name} className="rounded-lg bg-white/10 px-4 py-4 text-sm text-white">
-                        <div className="flex items-start justify-between gap-3">
-                          <span>
-                            <span className="block font-medium">{p.name}</span>
-                            <span className="text-white/70">{p.area}</span>
-                          </span>
-                          <span className="shrink-0 rounded-full bg-white px-3 py-1 text-xs font-medium text-brand">{p.status}</span>
-                        </div>
-                        <ul className="mt-3 space-y-1 text-white/80">
-                          {p.highlights.map((h) => (
-                            <li key={h}>• {h}</li>
-                          ))}
-                        </ul>
-                      </li>
-                    ))}
-                  </ul>
-                )}
-              </li>
-            );
-          })}
-        </ul>
-        {showCta && (
-          <Link href="/parks" className="btn btn-white mt-8">
-            View All Projects
-          </Link>
-        )}
+        <Reveal>
+          <p className="eyebrow eyebrow-light">Featured Project</p>
+          <h2 className="mt-5 text-4xl leading-[1.1] text-white md:text-5xl">
+            Our presence in <span className="italic text-gold-light">Chakan</span>
+          </h2>
+        </Reveal>
+
+        {parks.map((p, i) => (
+          <Reveal key={p.name} delay={150 + i * 100} className="mt-10 border-t border-white/10 pt-8">
+            <div className="flex flex-wrap items-center gap-3">
+              <span className="rounded-full border border-gold/50 px-3 py-1 text-[0.65rem] font-semibold tracking-[0.2em] text-gold uppercase">
+                {p.status}
+              </span>
+              <span className="text-xs tracking-wider text-white/50 uppercase">{p.category}</span>
+            </div>
+            <h3 className="mt-5 font-display text-3xl text-white">{p.name}</h3>
+            <p className="mt-2 text-sm text-white/60">{p.location}</p>
+            <p className="mt-5 font-display text-2xl italic text-gold-light">{p.area}</p>
+            <ul className="mt-6 space-y-3 text-sm text-white/75">
+              {p.highlights.map((h) => (
+                <li key={h} className="flex gap-3">
+                  <span className="mt-2 h-px w-4 shrink-0 bg-gold" />
+                  {h}
+                </li>
+              ))}
+            </ul>
+          </Reveal>
+        ))}
+
+        <Reveal delay={300} className="mt-10 flex flex-wrap gap-4">
+          <Link href="/contact#site-visit" className="btn btn-gold">Book a Site Visit</Link>
+          {showCta && (
+            <Link href="/parks" className="btn btn-ghost">All Projects</Link>
+          )}
+        </Reveal>
       </div>
     </div>
   );

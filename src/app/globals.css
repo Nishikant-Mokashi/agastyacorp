@@ -1,14 +1,28 @@
 @import "tailwindcss";
 
+/* ─────────────────────────────────────────────────────────────
+   Agastya Corp design system
+   Navy + champagne gold (from the corporate profile) with the
+   logo's royal blue as the brand colour.
+   ───────────────────────────────────────────────────────────── */
 @theme {
-  --color-brand: #0a3aa0;
-  --color-brand-dark: #062a78;
-  --color-brand-deep: #041d55;
-  --color-brand-light: #e8eefb;
-  --color-accent: #1f6fe5;
-  --color-ink: #1b2233;
-  --color-muted: #5b6475;
-  --font-sans: var(--font-poppins), system-ui, sans-serif;
+  --color-brand: #0a3aa0; /* logo blue */
+  --color-brand-dark: #082c7a;
+  --color-brand-deep: #0a1a3a; /* navy */
+  --color-navy: #0a1a3a;
+  --color-navy-950: #050f24;
+  --color-brand-light: #f3f5fa;
+  --color-ivory: #f2f5fb;
+  --color-gold: #d8b766; /* decorative / on dark */
+  --color-gold-light: #efdcaa;
+  --color-accent: #1a56db; /* logo blue: accents on light backgrounds */
+  --color-ink: #0e1a2e;
+  --color-muted: #5b6577;
+
+  --font-sans: var(--font-manrope), system-ui, sans-serif;
+  --font-display: var(--font-playfair), Georgia, serif;
+
+  --ease-luxe: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 html {
@@ -18,52 +32,411 @@ html {
 body {
   color: var(--color-ink);
   background: #fff;
+  font-feature-settings: "ss01", "cv11";
 }
 
+h1,
+h2,
+.font-display {
+  font-family: var(--font-display);
+  font-weight: 500;
+  letter-spacing: -0.01em;
+}
+
+::selection {
+  background: var(--color-gold-light);
+  color: var(--color-navy);
+}
+
+/* ── Layout ─────────────────────────────────────────────── */
 .container-x {
   width: 100%;
-  max-width: 1240px;
+  max-width: 1280px;
   margin-inline: auto;
   padding-inline: 1.25rem;
 }
+@media (min-width: 768px) {
+  .container-x {
+    padding-inline: 2rem;
+  }
+}
 
 .section {
-  padding-block: 5rem;
+  padding-block: 5.5rem;
+}
+@media (min-width: 1024px) {
+  .section {
+    padding-block: 7.5rem;
+  }
 }
 
-.btn {
+.eyebrow {
   display: inline-flex;
   align-items: center;
-  gap: 0.5rem;
+  gap: 0.75rem;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: var(--color-accent);
+}
+.eyebrow::before {
+  content: "";
+  width: 2rem;
+  height: 1px;
+  background: currentColor;
+}
+.eyebrow-light {
+  color: var(--color-gold);
+}
+
+/* ── Buttons ────────────────────────────────────────────── */
+.btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
   border-radius: 9999px;
-  padding: 0.7rem 1.6rem;
-  font-weight: 500;
-  font-size: 0.95rem;
-  transition: all 0.2s ease;
+  padding: 0.85rem 1.9rem;
+  font-weight: 600;
+  font-size: 0.82rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  overflow: hidden;
+  isolation: isolate;
+  transition:
+    color 0.4s var(--ease-luxe),
+    background-color 0.4s var(--ease-luxe),
+    border-color 0.4s var(--ease-luxe),
+    transform 0.4s var(--ease-luxe);
+}
+.btn::after {
+  content: "→";
+  font-size: 1rem;
+  letter-spacing: 0;
+  transition: transform 0.4s var(--ease-luxe);
+}
+.btn:hover::after {
+  transform: translateX(4px);
 }
 .btn-primary {
-  background: var(--color-brand);
+  background: var(--color-navy);
   color: #fff;
 }
 .btn-primary:hover {
-  background: var(--color-brand-dark);
+  background: var(--color-brand);
+}
+.btn-gold {
+  background: var(--color-gold);
+  color: var(--color-navy);
+}
+.btn-gold:hover {
+  background: var(--color-gold-light);
 }
 .btn-outline {
-  border: 1.5px solid var(--color-brand);
-  color: var(--color-brand);
+  border: 1px solid color-mix(in srgb, var(--color-navy) 35%, transparent);
+  color: var(--color-navy);
 }
 .btn-outline:hover {
-  background: var(--color-brand);
+  border-color: var(--color-navy);
+  background: var(--color-navy);
   color: #fff;
 }
-.btn-white {
-  background: #fff;
-  color: var(--color-brand);
+.btn-white,
+.btn-ghost {
+  border: 1px solid rgb(255 255 255 / 0.45);
+  color: #fff;
+  background: rgb(255 255 255 / 0.04);
+  backdrop-filter: blur(6px);
 }
-.btn-white:hover {
-  background: var(--color-brand-light);
+.btn-white:hover,
+.btn-ghost:hover {
+  background: #fff;
+  color: var(--color-navy);
+  border-color: #fff;
 }
 
+/* Animated underline for text links */
+.link-luxe {
+  background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat;
+  transition: background-size 0.45s var(--ease-luxe);
+}
+.link-luxe:hover {
+  background-size: 100% 1px;
+}
+
+/* ── Scroll reveal ──────────────────────────────────────── */
+.reveal {
+  opacity: 0;
+  transform: translate3d(0, 36px, 0);
+  transition:
+    opacity 1s var(--ease-luxe),
+    transform 1.1s var(--ease-luxe);
+  transition-delay: var(--delay, 0ms);
+  will-change: opacity, transform;
+}
+.reveal[data-variant="fade"] {
+  transform: none;
+}
+.reveal[data-variant="left"] {
+  transform: translate3d(-48px, 0, 0);
+}
+.reveal[data-variant="right"] {
+  transform: translate3d(48px, 0, 0);
+}
+.reveal[data-variant="scale"] {
+  transform: scale(0.94);
+}
+.reveal.is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+/* Image mask reveal: a navy panel slides away */
+@layer components {
+  /* In a layer so utilities like `absolute` can override the position. */
+  .mask-reveal {
+    position: relative;
+    overflow: hidden;
+  }
+}
+.mask-reveal::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--color-navy);
+  transform-origin: right;
+  transition: transform 1.3s var(--ease-luxe);
+  transition-delay: var(--delay, 0ms);
+  z-index: 2;
+}
+.mask-reveal.is-visible::after {
+  transform: scaleX(0);
+}
+
+/* Gold line that draws in */
+.line-draw {
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 1.6s var(--ease-luxe);
+  transition-delay: var(--delay, 0ms);
+}
+.is-visible .line-draw,
+.line-draw.is-visible {
+  transform: scaleX(1);
+}
+
+/* ── Keyframes ──────────────────────────────────────────── */
+@keyframes kenburns {
+  from {
+    transform: scale(1.02) translate3d(0, 0, 0);
+  }
+  to {
+    transform: scale(1.14) translate3d(-1.5%, -1%, 0);
+  }
+}
+@keyframes word-up {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 110%, 0);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 24px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes progress {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+@keyframes marquee {
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+@keyframes spin-slow {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@keyframes scroll-cue {
+  0% {
+    transform: translateY(-100%);
+  }
+  100% {
+    transform: translateY(200%);
+  }
+}
+@keyframes pulse-ring {
+  0% {
+    transform: scale(0.6);
+    opacity: 0.9;
+  }
+  100% {
+    transform: scale(2.6);
+    opacity: 0;
+  }
+}
+
+.animate-kenburns {
+  animation: kenburns 14s ease-out forwards;
+}
+.word {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: bottom;
+  padding-bottom: 0.08em;
+}
+.word > span {
+  display: inline-block;
+  animation: word-up 1.1s var(--ease-luxe) both;
+  animation-delay: var(--delay, 0ms);
+}
+.animate-fade-up {
+  animation: fade-up 1s var(--ease-luxe) both;
+  animation-delay: var(--delay, 0ms);
+}
+.marquee-track {
+  animation: marquee 38s linear infinite;
+}
+.marquee:hover .marquee-track {
+  animation-play-state: paused;
+}
+.animate-spin-slow {
+  animation: spin-slow 28s linear infinite;
+}
+
+/* ── Intro curtain (first visit per session) ────────────── */
+.intro-curtain {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: grid;
+  place-items: center;
+  background: var(--color-navy-950);
+  animation: curtain-up 1s var(--ease-luxe) 1.9s forwards;
+  pointer-events: none;
+}
+.intro-curtain .intro-mark {
+  animation: intro-mark 1.2s var(--ease-luxe) 0.1s both;
+}
+.intro-curtain .intro-line {
+  animation: intro-line 1.1s var(--ease-luxe) 0.6s both;
+  transform-origin: center;
+}
+.intro-curtain .intro-text {
+  animation: fade-up 0.9s var(--ease-luxe) 0.9s both;
+}
+@keyframes intro-mark {
+  from {
+    opacity: 0;
+    transform: scale(0.85);
+    filter: blur(6px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+    filter: none;
+  }
+}
+@keyframes intro-line {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+@keyframes curtain-up {
+  to {
+    transform: translateY(-100%);
+    visibility: hidden;
+  }
+}
+html[data-intro="seen"] .intro-curtain {
+  display: none;
+}
+
+/* Subtle film grain for dark sections */
+.grain::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.06;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+  z-index: 1;
+}
+
+/* ── Map ────────────────────────────────────────────────── */
 .leaflet-container {
   font-family: inherit;
+  background: #0f1f40;
+}
+.map-luxe .leaflet-tile-pane {
+  filter: grayscale(1) contrast(1.05) brightness(0.92);
+}
+.map-pin {
+  position: relative;
+  width: 18px;
+  height: 18px;
+}
+.map-pin span {
+  position: absolute;
+  inset: 0;
+  border-radius: 9999px;
+  background: var(--color-gold);
+  border: 3px solid #fff;
+  box-shadow: 0 4px 14px rgb(0 0 0 / 0.35);
+}
+.map-pin::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 9999px;
+  background: var(--color-gold);
+  animation: pulse-ring 2s ease-out infinite;
+}
+
+/* ── Accessibility: reduced motion ──────────────────────── */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .reveal,
+  .mask-reveal::after,
+  .line-draw {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+  .mask-reveal::after {
+    display: none;
+  }
+  .animate-kenburns,
+  .word > span,
+  .animate-fade-up,
+  .marquee-track,
+  .animate-spin-slow,
+  .map-pin::before {
+    animation: none !important;
+  }
+  .intro-curtain {
+    display: none;
+  }
 }

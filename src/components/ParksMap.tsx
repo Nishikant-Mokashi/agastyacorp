@@ -1,44 +1,26 @@
 "use client";
 
 import "leaflet/dist/leaflet.css";
-import { CircleMarker, MapContainer, TileLayer, Tooltip } from "react-leaflet";
+import L from "leaflet";
+import { MapContainer, Marker, TileLayer, Tooltip } from "react-leaflet";
 import { mapView, type Park } from "@/data/site";
 
-export default function ParksMap({ parks, active }: { parks: Park[]; active?: string | null }) {
+const pin = L.divIcon({ className: "", html: '<div class="map-pin"><span></span></div>', iconSize: [18, 18], iconAnchor: [9, 9] });
+
+export default function ParksMap({ parks }: { parks: Park[]; active?: string | null }) {
   return (
-    <MapContainer
-      center={mapView.center}
-      zoom={mapView.zoom}
-      scrollWheelZoom={false}
-      className="h-full w-full"
-      attributionControl
-    >
+    <MapContainer center={mapView.center} zoom={mapView.zoom} scrollWheelZoom={false} className="map-luxe h-full w-full" attributionControl>
       <TileLayer
         attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
         url="https://tile.openstreetmap.org/{z}/{x}/{y}.png"
       />
-      {parks.map((p) => {
-        const on = !active || active === p.state;
-        return (
-          <CircleMarker
-            key={p.name}
-            center={[p.lat, p.lng]}
-            radius={on ? 10 : 6}
-            pathOptions={{
-              color: "#fff",
-              weight: 2,
-              fillColor: on ? "#0a3aa0" : "#8da2cf",
-              fillOpacity: 0.95,
-            }}
-          >
-            <Tooltip direction="top" offset={[0, -8]}>
-              <strong>{p.name}</strong>
-              <br />
-              {p.area} · {p.status}
-            </Tooltip>
-          </CircleMarker>
-        );
-      })}
+      {parks.map((p) => (
+        <Marker key={p.name} position={[p.lat, p.lng]} icon={pin}>
+          <Tooltip direction="top" offset={[0, -12]} permanent>
+            <strong>{p.name}</strong>
+          </Tooltip>
+        </Marker>
+      ))}
     </MapContainer>
   );
 }

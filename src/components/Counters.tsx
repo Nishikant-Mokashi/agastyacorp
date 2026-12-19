@@ -13,10 +13,14 @@ function Counter({ value, suffix }: { value: number; suffix: string }) {
     const io = new IntersectionObserver(([entry]) => {
       if (!entry.isIntersecting) return;
       io.disconnect();
+      if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        setN(value);
+        return;
+      }
       const start = performance.now();
       const tick = (t: number) => {
-        const p = Math.min((t - start) / 1500, 1);
-        setN(Math.round(value * (1 - Math.pow(1 - p, 3))));
+        const p = Math.min((t - start) / 1800, 1);
+        setN(Math.round(value * (1 - Math.pow(1 - p, 4))));
         if (p < 1) requestAnimationFrame(tick);
       };
       requestAnimationFrame(tick);
@@ -27,21 +31,24 @@ function Counter({ value, suffix }: { value: number; suffix: string }) {
 
   return (
     <span ref={ref}>
-      {n}
+      {String(n).padStart(2, "0")}
       {suffix}
     </span>
   );
 }
 
-export default function Counters() {
+export default function Counters({ dark = false }: { dark?: boolean }) {
   return (
-    <div className="grid grid-cols-2 gap-px overflow-hidden rounded-2xl bg-brand/10 shadow-xl lg:grid-cols-4">
+    <div className={`grid grid-cols-2 lg:grid-cols-4 ${dark ? "divide-white/10" : "divide-navy/10"} lg:divide-x`}>
       {stats.map((s) => (
-        <div key={s.label} className="bg-white px-6 py-10 text-center">
-          <div className="text-4xl font-bold text-brand md:text-5xl">
+        <div key={s.label} className="px-4 py-8 text-center lg:px-8">
+          <div className={`font-display text-6xl md:text-7xl ${dark ? "text-white" : "text-navy"}`}>
             <Counter value={s.value} suffix={s.suffix} />
           </div>
-          <p className="mt-3 whitespace-pre-line text-sm text-muted">{s.label}</p>
+          <span className="mx-auto mt-5 block h-px w-10 bg-gold" />
+          <p className={`mt-5 whitespace-pre-line text-xs font-semibold tracking-[0.2em] uppercase ${dark ? "text-white/60" : "text-muted"}`}>
+            {s.label}
+          </p>
         </div>
       ))}
     </div>

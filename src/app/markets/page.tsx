@@ -1,8 +1,10 @@
 import type { Metadata } from "next";
 import Image from "next/image";
-import Link from "next/link";
 import PageBanner, { SectionHeading } from "@/components/PageBanner";
-import { engageClosing, images, markets, sectors } from "@/data/site";
+import SectorsAccordion from "@/components/SectorsAccordion";
+import Reveal from "@/components/Reveal";
+import CtaBand from "@/components/CtaBand";
+import { engageClosing, images, markets } from "@/data/site";
 
 export const metadata: Metadata = { title: "Markets & Strategic Relationships" };
 
@@ -18,43 +20,35 @@ export default function MarketsPage() {
 
       <section className="section">
         <div className="container-x">
-          <SectionHeading title="Geographic Focus" subtitle={markets.intro} />
-          <div className="grid gap-8 md:grid-cols-3">
-            {markets.regions.map((r) => (
-              <div key={r.title} className="overflow-hidden rounded-2xl border border-gray-200 shadow-sm">
-                <div className="relative aspect-[4/3]">
-                  <Image src={r.image} alt={r.title} fill sizes="(min-width:768px) 33vw, 100vw" className="object-cover" />
-                </div>
-                <div className="p-6">
-                  <h3 className="text-xl font-bold text-brand">{r.title}</h3>
-                  <p className="mt-2 text-sm text-muted">{r.text}</p>
-                </div>
+          <SectionHeading eyebrow="Geographic Focus" title="Where we focus" subtitle={markets.intro} />
+          <div className="space-y-24">
+            {markets.regions.map((r, i) => (
+              <div key={r.title} className="grid items-center gap-10 lg:grid-cols-2 lg:gap-20">
+                <Reveal variant="mask" className={`relative aspect-[16/11] overflow-hidden rounded-2xl ${i % 2 ? "lg:order-2" : ""}`}>
+                  <Image src={r.image} alt={r.title} fill sizes="(min-width:1024px) 50vw, 100vw" className="object-cover" />
+                </Reveal>
+                <Reveal delay={200}>
+                  <span className="font-display text-6xl italic text-navy/10">0{i + 1}</span>
+                  <h3 className="mt-2 font-display text-4xl text-navy">{r.title}</h3>
+                  <span className="mt-6 block h-px w-16 bg-accent" />
+                  <p className="mt-6 text-lg leading-relaxed text-muted">{r.text}</p>
+                </Reveal>
               </div>
             ))}
           </div>
         </div>
       </section>
 
-      <section className="section bg-brand-light">
-        <div className="container-x">
-          <SectionHeading title="Who We Engage With" />
-          <div className="grid gap-6 sm:grid-cols-2">
-            {sectors.map((s, i) => (
-              <div key={s.title} className="flex gap-5 rounded-2xl bg-white p-7 shadow-sm">
-                <span className="text-4xl font-bold text-brand/20">0{i + 1}</span>
-                <div>
-                  <h3 className="text-lg font-semibold text-brand">{s.title}</h3>
-                  <p className="mt-2 text-sm text-muted">{s.text}</p>
-                </div>
-              </div>
-            ))}
-          </div>
-          <p className="mx-auto mt-12 max-w-3xl text-center text-xl font-semibold leading-snug md:text-2xl">{engageClosing}</p>
-          <div className="mt-8 text-center">
-            <Link href="/contact#site-visit" className="btn btn-primary">Partner With Us</Link>
-          </div>
+      <section className="section grain relative overflow-hidden bg-navy">
+        <div className="container-x relative z-[2] grid gap-14 lg:grid-cols-[1fr_1.25fr] lg:gap-24">
+          <SectionHeading light center={false} eyebrow="Partnerships" title="Who we engage with" subtitle={engageClosing} />
+          <Reveal delay={100}>
+            <SectorsAccordion dark />
+          </Reveal>
         </div>
       </section>
+
+      <CtaBand />
     </>
   );
 }

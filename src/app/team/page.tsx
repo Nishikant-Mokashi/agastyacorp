@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import PageBanner from "@/components/PageBanner";
 import Leadership from "@/components/Leadership";
+import CtaBand from "@/components/CtaBand";
 import { images } from "@/data/site";
 
 export const metadata: Metadata = { title: "Our Leadership" };
@@ -14,6 +15,7 @@ export default function TeamPage() {
           <Leadership />
         </div>
       </section>
+      <CtaBand />
     </>
   );
 }
