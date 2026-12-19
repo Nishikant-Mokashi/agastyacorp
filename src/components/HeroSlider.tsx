@@ -24,7 +24,7 @@ export default function HeroSlider() {
 
   return (
     <section
-      className="grain relative isolate h-[calc(100svh-6rem)] min-h-[620px] md:h-[calc(100svh-8.5rem)] overflow-hidden bg-navy-950 text-white"
+      className="grain relative isolate h-[calc(100svh-6rem)] min-h-[620px] overflow-hidden bg-navy-950 text-white"
       onMouseEnter={() => setPaused(true)}
       onMouseLeave={() => setPaused(false)}
       aria-roledescription="carousel"

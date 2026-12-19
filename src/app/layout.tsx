@@ -3,7 +3,6 @@ import { Manrope, Playfair_Display } from "next/font/google";
 import Script from "next/script";
 import "./globals.css";
 import Header from "@/components/Header";
-import TopBar from "@/components/TopBar";
 import Footer from "@/components/Footer";
 import SiteVisitTab from "@/components/SiteVisitTab";
 import IntroCurtain from "@/components/IntroCurtain";
@@ -56,7 +55,6 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         </Script>
         <IntroCurtain />
         <ScrollProgress />
-        <TopBar />
         <Header />
         <main className="flex-1">{children}</main>
         <Footer />
