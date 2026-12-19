@@ -30,7 +30,7 @@ export default function CareersPage() {
             <p className="mx-auto mt-3 max-w-xl text-white/85">
               Send your CV and the role you are interested in — we&apos;ll be in touch when a matching position opens.
             </p>
-            <a href={`mailto:${site.emails.director}?subject=Career%20Application`} className="btn btn-white mt-6">
+            <a href={`mailto:${site.email}?subject=Career%20Application`} className="btn btn-white mt-6">
               Email Your CV
             </a>
           </div>

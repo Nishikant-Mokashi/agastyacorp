@@ -13,15 +13,11 @@ export const site = {
   motto: "Build with Trust. Develop with Vision.",
   domain: "agastyacorp.com",
   url: "https://www.agastyacorp.com",
-  emails: {
-    director: "director@agastya.com",
-    bholessh: "bholessh@agastya.com",
-  },
+  // Public contact details: enquiry email, website and two phone numbers only.
+  email: "info@agastyacorp.com",
+  phones: ["+91 95271 31666", "+91 97643 11951"],
   pillars: "Investment • Development • Infrastructure",
   sectorsLine: "Real Estate | Industrial | Residential",
-  phone: "+91 95271 31666",
-  address:
-    "The Imperio Gateway, B Wing, Office No. 224 & 225, Nashik Phata, Kasarwadi, Pune – 411034",
   copyrightYear: 2026,
   description:
     "Agastya Corp is a principal-led real estate investment and development company pursuing strategic industrial and residential opportunities across Pune and Maharashtra's key growth corridors.",
@@ -307,9 +303,6 @@ export const team = [
   {
     name: "Bholessh Jadhav",
     role: "Director",
-    email: site.emails.director,
-    altEmail: site.emails.bholessh,
-    phone: site.phone,
     photo: "/team/bholessh-jadhav.jpg",
     bio: [
       "Mr. Bholessh Jadhav leads Agastya Corp, an industrial real estate company focused on large-scale land aggregation, acquisition and development opportunities across India.",

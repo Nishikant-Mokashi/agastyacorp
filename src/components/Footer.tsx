@@ -51,23 +51,19 @@ export default function Footer() {
         <div>
           <h3 className="mb-4 font-semibold text-white">Get in Touch</h3>
           <ul className="space-y-3 text-sm">
-            {site.address && <li>{site.address}</li>}
-            {site.phone && (
-              <li>
-                Phone: <a href={`tel:${site.phone.replace(/\s/g, "")}`} className="hover:text-white">{site.phone}</a>
-              </li>
-            )}
             <li>
-              <span className="block text-white/60">Bholessh Jadhav, Director</span>
-              <a href={`mailto:${site.emails.director}`} className="hover:text-white">
-                {site.emails.director}
+              <span className="block text-white/60">Enquiries</span>
+              <a href={`mailto:${site.email}`} className="hover:text-white">
+                {site.email}
               </a>
             </li>
             <li>
-              <span className="block text-white/60">Enquiries</span>
-              <a href={`mailto:${site.emails.bholessh}`} className="hover:text-white">
-                {site.emails.bholessh}
-              </a>
+              <span className="block text-white/60">Phone</span>
+              {site.phones.map((p) => (
+                <a key={p} href={`tel:${p.replace(/\s/g, "")}`} className="block hover:text-white">
+                  {p}
+                </a>
+              ))}
             </li>
             <li>
               <span className="block text-white/60">Website</span>

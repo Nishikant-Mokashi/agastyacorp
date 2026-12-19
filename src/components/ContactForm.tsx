@@ -5,7 +5,7 @@ import { site } from "@/data/site";
 
 /**
  * No backend yet: on submit this opens the visitor's email client with the
- * enquiry pre-filled to the director, cc'ing Bholessh. Swap for an API route
+ * enquiry pre-filled to info@agastyacorp.com. Swap for an API route
  * (e.g. nodemailer) once SMTP details are available.
  */
 export default function ContactForm() {
@@ -26,7 +26,7 @@ export default function ContactForm() {
       "",
       get("message"),
     ].join("\n");
-    window.location.href = `mailto:${site.emails.director}?cc=${site.emails.bholessh}&subject=${encodeURIComponent(
+    window.location.href = `mailto:${site.email}?subject=${encodeURIComponent(
       subject,
     )}&body=${encodeURIComponent(body)}`;
     setSent(true);

@@ -42,24 +42,6 @@ export default function Leadership() {
 
             <p className="mt-6 leading-relaxed text-muted">{m.closing}</p>
 
-            <ul className="mt-6 space-y-2 text-sm">
-              <li>
-                Phone:{" "}
-                <a href={`tel:${m.phone.replace(/\s/g, "")}`} className="font-medium text-brand hover:underline">
-                  {m.phone}
-                </a>
-              </li>
-              <li>
-                Email:{" "}
-                <a href={`mailto:${m.email}`} className="font-medium text-brand hover:underline">
-                  {m.email}
-                </a>
-                {" · "}
-                <a href={`mailto:${m.altEmail}`} className="font-medium text-brand hover:underline">
-                  {m.altEmail}
-                </a>
-              </li>
-            </ul>
             <Link href="/contact#site-visit" className="btn btn-primary mt-7">
               Enquire Now
             </Link>
