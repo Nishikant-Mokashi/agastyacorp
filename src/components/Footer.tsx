@@ -26,7 +26,7 @@ export default function Footer() {
         </div>
 
         <div>
-          <h3 className="mb-4 font-semibold text-white">Our Solutions</h3>
+          <h3 className="mb-4 font-semibold text-white">Business Verticals</h3>
           <ul className="space-y-2 text-sm">
             {solutions.map((s) => (
               <li key={s.slug}>
@@ -36,7 +36,7 @@ export default function Footer() {
               </li>
             ))}
           </ul>
-          <h3 className="mb-3 mt-6 font-semibold text-white">Our Parks</h3>
+          <h3 className="mb-3 mt-6 font-semibold text-white">Our Projects</h3>
           <ul className="space-y-2 text-sm">
             {states.map((s) => (
               <li key={s}>

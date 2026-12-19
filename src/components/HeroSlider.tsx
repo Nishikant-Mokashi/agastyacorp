@@ -42,7 +42,7 @@ export default function HeroSlider() {
         </h1>
         <p className="mt-5 text-lg text-white/90 md:text-xl">{heroSlides[i].subtitle}</p>
         <div className="mt-8 flex flex-wrap justify-center gap-3">
-          <Link href="/parks" className="btn btn-white">Explore Our Parks</Link>
+          <Link href="/parks" className="btn btn-white">Explore Projects</Link>
           <Link href="/contact" className="btn border-[1.5px] border-white text-white hover:bg-white hover:text-brand">
             Talk to Us
           </Link>

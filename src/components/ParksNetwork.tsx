@@ -20,7 +20,7 @@ export default function ParksNetwork({ showCta = true }: { showCta?: boolean }) 
         <ParksMap parks={parks} active={open} />
       </div>
       <div>
-        <h2 className="mb-8 text-3xl font-bold text-white md:text-4xl">Network of Parks</h2>
+        <h2 className="mb-8 text-3xl font-bold text-white md:text-4xl">Our Projects</h2>
         <ul className="divide-y divide-white/20 border-y border-white/20">
           {states.map((s) => {
             const list = parks.filter((p) => p.state === s);
@@ -63,7 +63,7 @@ export default function ParksNetwork({ showCta = true }: { showCta?: boolean }) 
         </ul>
         {showCta && (
           <Link href="/parks" className="btn btn-white mt-8">
-            View All Our Parks
+            View All Projects
           </Link>
         )}
       </div>

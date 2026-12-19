@@ -28,7 +28,7 @@ export default function Header() {
   }
 
   const isActive = (href: string, children?: { href: string }[]) =>
-    pathname === href || children?.some((c) => pathname === c.href);
+    pathname === href.split("#")[0] || children?.some((c) => pathname === c.href.split("#")[0]);
 
   return (
     <header
@@ -45,7 +45,7 @@ export default function Header() {
             <div key={item.label} className="group relative">
               <Link
                 href={item.href}
-                className={`flex items-center gap-1 rounded-md px-4 py-2 text-[0.92rem] font-medium transition-colors hover:text-brand ${
+                className={`flex items-center gap-1 rounded-md px-3 py-2 text-[0.9rem] xl:px-4 font-medium transition-colors hover:text-brand ${
                   isActive(item.href, item.children) ? "text-brand" : "text-ink"
                 }`}
               >
