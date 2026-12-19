@@ -311,6 +311,20 @@ export const team = [
     altEmail: site.emails.bholessh,
     phone: site.phone,
     photo: "/team/bholessh-jadhav.jpg",
+    bio: [
+      "Mr. Bholessh Jadhav leads Agastya Corp, an industrial real estate company focused on large-scale land aggregation, acquisition and development opportunities across India.",
+      "His vision is to simplify how multinational corporations, foreign investors, institutional developers, logistics companies and manufacturers acquire land in India. Industrial land acquisition often involves fragmented ownership, multiple negotiations, documentation complexities, regulatory requirements and demanding execution timelines — Agastya Corp aims to provide a single, coordinated point of contact for the entire acquisition process.",
+    ],
+    focus: [
+      "Large-scale industrial land sourcing and aggregation",
+      "Landowner coordination and commercial negotiations",
+      "Industrial and logistics park land identification",
+      "Joint ventures and land development opportunities",
+      "Due diligence, documentation and approval coordination",
+      "Transaction structuring and execution support",
+    ],
+    closing:
+      "Building on experience in Pune's industrial markets, Agastya Corp is expanding its institutional land aggregation network across India, and welcomes acquisition mandates, strategic partnerships and collaborations with Indian and international investors.",
   },
 ];
 

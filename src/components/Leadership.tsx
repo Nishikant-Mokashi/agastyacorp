@@ -4,23 +4,44 @@ import { site, team } from "@/data/site";
 
 export default function Leadership() {
   return (
-    <div className="mx-auto grid max-w-5xl gap-10">
+    <div className="mx-auto max-w-3xl space-y-16">
       {team.map((m) => (
-        <div key={m.name} className="grid overflow-hidden rounded-2xl border border-gray-200 bg-white shadow-sm md:grid-cols-[300px_1fr]">
-          <div className="relative aspect-[3/4] bg-brand-light md:aspect-auto md:min-h-[380px]">
-            <Image src={m.photo} alt={m.name} fill sizes="(min-width:768px) 300px, 100vw" className="object-cover object-top" />
+        <article key={m.name}>
+          <div className="text-center">
+            <p className="text-2xl font-semibold text-accent md:text-3xl">Visionary Leader</p>
+            <p className="mx-auto mt-2 max-w-xl text-lg font-medium text-ink">
+              Nurturing Growth and Trust Through Visionary Leadership
+            </p>
           </div>
-          <div className="flex flex-col justify-center p-8 md:p-10">
-            <h3 className="text-3xl font-bold">{m.name}</h3>
+
+          <div className="relative mx-auto mt-8 aspect-[4/5] w-full max-w-md overflow-hidden rounded-3xl shadow-xl">
+            <Image src={m.photo} alt={m.name} fill sizes="(min-width:768px) 448px, 100vw" className="object-cover object-top" />
+          </div>
+
+          <div className="mt-8">
+            <h3 className="text-2xl font-bold md:text-3xl">Mr. {m.name}</h3>
             <p className="mt-1 font-medium text-brand">
               {m.role}, {site.name}
             </p>
-            <p className="mt-2 text-xs font-semibold tracking-[0.2em] text-muted uppercase">{site.pillars}</p>
-            <p className="mt-5 leading-relaxed text-muted">
-              {m.name} leads {site.name} with a principal-led approach to real estate — identifying strategic land,
-              evaluating development potential and building lasting partnerships with landowners, investors and
-              developers across Pune and Maharashtra.
-            </p>
+
+            {m.bio.map((p) => (
+              <p key={p.slice(0, 24)} className="mt-4 leading-relaxed text-muted">
+                {p}
+              </p>
+            ))}
+
+            <h4 className="mt-6 font-semibold text-ink">Areas of focus</h4>
+            <ul className="mt-3 grid gap-2 text-sm text-muted sm:grid-cols-2">
+              {m.focus.map((f) => (
+                <li key={f} className="flex gap-3">
+                  <span className="mt-1.5 h-2 w-2 shrink-0 rounded-full bg-brand" />
+                  {f}
+                </li>
+              ))}
+            </ul>
+
+            <p className="mt-6 leading-relaxed text-muted">{m.closing}</p>
+
             <ul className="mt-6 space-y-2 text-sm">
               <li>
                 Phone:{" "}
@@ -39,11 +60,11 @@ export default function Leadership() {
                 </a>
               </li>
             </ul>
-            <Link href="/contact" className="btn btn-outline mt-7 w-fit">
-              Get in Touch
+            <Link href="/contact#site-visit" className="btn btn-primary mt-7">
+              Enquire Now
             </Link>
           </div>
-        </div>
+        </article>
       ))}
     </div>
   );

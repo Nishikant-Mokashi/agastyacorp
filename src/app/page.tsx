@@ -109,7 +109,6 @@ export default function Home() {
       {/* Leadership */}
       <section className="section">
         <div className="container-x">
-          <SectionHeading title="Our Leadership" subtitle="People at the helm of Agastya Corp" />
           <Leadership />
         </div>
       </section>
