@@ -5,7 +5,7 @@ import PageBanner, { SectionHeading } from "@/components/PageBanner";
 import ServicesGrid from "@/components/ServicesGrid";
 import Reveal from "@/components/Reveal";
 import CtaBand from "@/components/CtaBand";
-import { images, solutions } from "@/data/site";
+import { capabilities, construction, images, solutions } from "@/data/site";
 
 export const metadata: Metadata = { title: "Services & Business Verticals" };
 
@@ -23,6 +23,32 @@ export default function ServicesPage() {
         <div className="container-x">
           <SectionHeading eyebrow="What We Do" title="Our Services" subtitle="End-to-end services for industry, investors, landowners and occupiers." />
           <ServicesGrid />
+        </div>
+      </section>
+
+      <section id="capabilities" className="section grain relative scroll-mt-28 overflow-hidden bg-navy">
+        <div className="container-x relative z-[2] grid gap-16 lg:grid-cols-2 lg:gap-24">
+          <div>
+            <SectionHeading light center={false} eyebrow="Capabilities" title="What we bring to every project" />
+            <ul className="grid gap-px overflow-hidden rounded-2xl bg-white/10">
+              {capabilities.map((c, i) => (
+                <Reveal as="li" key={c} delay={i * 60} variant="fade" className="flex items-center gap-5 bg-navy px-6 py-5">
+                  <span className="font-display text-sm italic text-gold">0{i + 1}</span>
+                  <span className="text-white/85">{c}</span>
+                </Reveal>
+              ))}
+            </ul>
+          </div>
+          <div className="lg:pt-24">
+            <Reveal variant="mask" className="relative aspect-[4/3] overflow-hidden rounded-2xl">
+              <Image src={images.services} alt="Construction site" fill sizes="(min-width:1024px) 45vw, 100vw" className="object-cover" />
+            </Reveal>
+            <Reveal delay={150} className="mt-10">
+              <p className="eyebrow eyebrow-light">In-house Execution</p>
+              <h3 className="mt-4 font-display text-3xl text-white md:text-4xl">{construction.title}</h3>
+              <p className="mt-5 leading-relaxed text-white/70">{construction.text}</p>
+            </Reveal>
+          </div>
         </div>
       </section>
 

@@ -135,6 +135,8 @@ export const nav: NavItem[] = [
     href: "/parks",
     children: [
       { label: "Industrial Projects", href: "/parks#industrial" },
+      { label: "Project Portfolio", href: "/parks#portfolio" },
+      { label: "Land Bank", href: "/parks#land-bank" },
       { label: "Residential Projects", href: "/parks#residential" },
     ],
   },
@@ -155,13 +157,13 @@ export const heroSlides = [
     label: "Land",
     title: "Land with enduring value.",
     subtitle: "Strategic land aggregation and acquisition across Pune and Maharashtra's key growth corridors.",
-    image: img("1500382017468-9049fed747ef", 2400),
+    image: img("1470071459604-3b5ec3a7fe05", 2400),
   },
   {
     label: "Investment",
     title: "Investment-led. Principal-driven.",
     subtitle: "We approach real estate as owners and investors — not simply as intermediaries.",
-    image: img("1449157291145-7efd050a4d0e", 2400),
+    image: img("1554469384-e58fac16e23a", 2400),
   },
   {
     label: "Development",
@@ -260,31 +262,62 @@ export const engageClosing =
 
 // Factual figures only (from the corporate profile).
 export const stats = [
+  { value: 20, suffix: "+", label: "Years in Pune's\nindustrial market" },
+  { value: 220, suffix: "+", label: "Acres in our\nland bank" },
+  { value: 12, suffix: "", label: "Locations across\nPune & MMR" },
   { value: 4, suffix: "", label: "Business\nverticals" },
-  { value: 3, suffix: "", label: "Focus\nmarkets" },
-  { value: 5, suffix: "", label: "Step investment\nframework" },
-  { value: 4, suffix: "", label: "Partner\ngroups" },
 ];
+
+// Company journey (company history, operating since 2002 in Chakan).
+export const journey = [
+  { year: "2002", text: "Company established in Chakan, Pune, with its first land transaction of 4,00,000 sq ft." },
+  { year: "2003", text: "Acquisition of 150 acres in Kuruli, Chakan, with sales totalling 4 million sq ft." },
+  { year: "2005", text: "Land aggregation work associated with leading manufacturers including Suzlon, TVS, Bosch and Volkswagen." },
+  { year: "2007", text: "Expansion into industrial construction and turnkey industrial sheds." },
+  { year: "2010", text: "Launch of Zeus Industrial Park." },
+  { year: "2011", text: "Entry into industrial leasing, with 2,00,000 sq ft of sheds constructed." },
+  { year: "2015–19", text: "Expansion into residential plotting, and acquisition of auctioned properties for industrial projects." },
+  { year: "2023", text: "3,00,000 sq ft leased and 10 lakh sq ft sold during the year." },
+];
+
+// "Our Capabilities"
+export const capabilities = [
+  "Industrial land identification and acquisition support",
+  "Land aggregation and development coordination",
+  "Industrial NA plots and land opportunities",
+  "Industrial park planning and infrastructure coordination",
+  "Industrial shed and warehouse construction",
+  "Built-to-suit manufacturing and logistics facilities",
+  "Industrial leasing and property advisory",
+  "Site evaluation and business expansion support",
+];
+
+export const construction = {
+  title: "Construction & Project Execution",
+  text: "Our in-house construction arm, based in Chakan, undertakes industrial, commercial and residential construction — with a professionally managed team of civil engineers, contractors and experienced personnel, supported by project infrastructure to deliver within agreed timelines and quality expectations.",
+};
+
+export type ParkCategory = "Industrial" | "Land Bank" | "Residential";
 
 export type Park = {
   name: string;
-  category: "Industrial" | "Residential";
+  category: ParkCategory;
   state: string;
   location: string;
   area: string;
-  status: "Operational" | "Under Development" | "Upcoming" | "Plots Available";
+  status: "Operational" | "Under Development" | "Upcoming" | "Plots Available" | "Land Bank" | "Available";
   highlights: string[];
+  image: string;
   lat: number;
   lng: number;
 };
 
-// Current project presence: Chakan, Pune.
-// Details from public listings for Balaji Industrial Park, Kuruli (Chakan) — confirm before launch.
+// Project presence & land bank. Map coordinates are approximate (village / town centre).
 export const parks: Park[] = [
   {
     name: "Balaji Industrial Park – Kuruli, Chakan",
     category: "Industrial",
-    state: "Pune, Maharashtra",
+    state: "Chakan, Pune",
     location: "Kuruli, Chakan, Pune",
     area: "Plots of 11,000 – 40,000 sq ft",
     status: "Plots Available",
@@ -294,12 +327,175 @@ export const parks: Park[] = [
       "Industrial plots for manufacturing and warehousing",
       "Close to major auto & engineering manufacturers",
     ],
+    image: img("1586528116311-ad8dd3c8310d", 1200),
     lat: 18.7805,
     lng: 73.8445,
   },
+  {
+    name: "Ambi Land Parcel",
+    category: "Land Bank",
+    state: "Talegaon, Pune",
+    location: "Ambi, near Talegaon, Pune",
+    area: "Approx. 126 acres",
+    status: "Land Bank",
+    highlights: ["Large contiguous holding in the Talegaon corridor", "Suited to industrial, logistics or township development", "Open to JV and development partnerships"],
+    image: img("1500382017468-9049fed747ef", 1200),
+    lat: 18.765,
+    lng: 73.695,
+  },
+  {
+    name: "Ambethan Land Parcel",
+    category: "Land Bank",
+    state: "Chakan, Pune",
+    location: "Ambethan, Chakan, Pune",
+    area: "Approx. 46 acres",
+    status: "Land Bank",
+    highlights: ["Within the Chakan industrial belt", "Close to Chakan MIDC phases", "Suited to industrial park or warehousing development"],
+    image: img("1517089596392-fb9a9033e05b", 1200),
+    lat: 18.79,
+    lng: 73.815,
+  },
+  {
+    name: "Navlakh Umbre Land Parcel",
+    category: "Land Bank",
+    state: "Talegaon, Pune",
+    location: "Navlakh Umbre, Talegaon–Chakan corridor, Pune",
+    area: "Approx. 35 acres",
+    status: "Land Bank",
+    highlights: ["On the Talegaon–Chakan industrial corridor", "Near Talegaon MIDC", "Suited to manufacturing and logistics use"],
+    image: img("1499529112087-3cb3b73cec95", 1200),
+    lat: 18.79,
+    lng: 73.735,
+  },
+  {
+    name: "Ranjangaon Land Bank",
+    category: "Land Bank",
+    state: "Ranjangaon, Pune",
+    location: "Ranjangaon MIDC region, Pune",
+    area: "Large land parcels",
+    status: "Land Bank",
+    highlights: ["Established auto and engineering manufacturing hub", "On the Pune–Ahmednagar highway", "Parcels for large-format industrial users"],
+    image: img("1541888946425-d81bb19240f5", 1200),
+    lat: 18.755,
+    lng: 74.245,
+  },
+  {
+    name: "Bhiwandi Land Bank",
+    category: "Land Bank",
+    state: "Bhiwandi, Thane",
+    location: "Bhiwandi, Mumbai Metropolitan Region",
+    area: "Large land parcels",
+    status: "Land Bank",
+    highlights: ["India's leading warehousing and logistics hub", "Close to Mumbai, JNPT and the Mumbai–Nashik highway", "Parcels for warehousing and logistics parks"],
+    image: img("1494412574643-ff11b0a5c1c3", 1200),
+    lat: 19.296,
+    lng: 73.063,
+  },
+  {
+    name: "Varale Residential Land",
+    category: "Residential",
+    state: "Chakan, Pune",
+    location: "Varale, Chakan, Pune",
+    area: "Approx. 11 acres",
+    status: "Available",
+    highlights: ["Residential plotting and housing potential", "Serves Chakan's growing industrial workforce", "Close to Chakan MIDC Phase-II"],
+    image: img("1600585154340-be6161a56a0c", 1200),
+    lat: 18.75,
+    lng: 73.8,
+  },
+  {
+    name: "Mahalunge Residential Land",
+    category: "Residential",
+    state: "Chakan, Pune",
+    location: "Mahalunge, Chakan, Pune",
+    area: "Approx. 4 acres",
+    status: "Available",
+    highlights: ["Residential development opportunity", "Well connected to Chakan and Pimpri-Chinchwad", "Suited to plotted or group housing"],
+    image: img("1600596542815-ffad4c1539a9", 1200),
+    lat: 18.725,
+    lng: 73.825,
+  },
+  {
+    name: "Bhose Residential Land",
+    category: "Residential",
+    state: "Chakan, Pune",
+    location: "Bhose, Chakan, Pune",
+    area: "Residential land parcels",
+    status: "Available",
+    highlights: ["Residential plotting opportunity near Chakan", "Peaceful setting with access to the industrial belt"],
+    image: img("1512917774080-9991f1c4c750", 1200),
+    lat: 18.81,
+    lng: 73.885,
+  },
+  {
+    name: "Chakan Residential Plots",
+    category: "Residential",
+    state: "Chakan, Pune",
+    location: "Chakan, Pune",
+    area: "Residential plots",
+    status: "Available",
+    highlights: ["Residential plots in Chakan town and surroundings", "Demand driven by the Chakan industrial workforce"],
+    image: img("1505843513577-22bb7d21e455", 1200),
+    lat: 18.76,
+    lng: 73.862,
+  },
+  {
+    name: "Purandar Residential Plotting",
+    category: "Residential",
+    state: "Purandar, Pune",
+    location: "Purandar (Saswad region), Pune",
+    area: "Residential NA plots",
+    status: "Plots Available",
+    highlights: [
+      "Plotted residential development in Purandar taluka",
+      "Connected to Pune via the Saswad road",
+      "In the growth area of the proposed Purandar airport",
+    ],
+    image: img("1500382017468-9049fed747ef", 1200),
+    lat: 18.343,
+    lng: 74.03,
+  },
+  {
+    name: "Bhor Farmhouse Plotting",
+    category: "Residential",
+    state: "Bhor, Pune",
+    location: "Bhor, Pune",
+    area: "Farmhouse plots",
+    status: "Plots Available",
+    highlights: [
+      "Farmhouse plots amid the Sahyadri hills",
+      "Weekend homes within easy reach of Pune via the Pune–Satara highway",
+      "Scenic, green setting in the Bhor valley",
+    ],
+    image: img("1469474968028-56623f02e42e", 1200),
+    lat: 18.152,
+    lng: 73.845,
+  },
 ];
 
-export const mapView = { center: [18.76, 73.86] as [number, number], zoom: 11 };
+// Selected industrial projects in the Chakan belt (photos hosted on mconindia.com).
+const pf = (path: string) => `https://mconindia.com/wp-content/uploads/2026/${path}`;
+
+export type PortfolioProject = { name: string; location: string; images: string[] };
+
+export const portfolio: PortfolioProject[] = [
+  { name: "Sigma Electric – Golden Space", location: "Chakan, Pune", images: [pf("07/sigma-electric-1.jpg"), pf("07/sigma-electric-3.jpg"), pf("07/sigma-electric-4.jpg")] },
+  { name: "Faith Automation – Balaji Developers", location: "Chakan, Pune", images: [pf("07/faith-automation-balaji-developers-2.jpg"), pf("07/faith-automation-balaji-developers-3.jpg"), pf("07/faith-automation-balaji-developers-4.jpg")] },
+  { name: "Bonfiglioli", location: "Nighoje, Chakan MIDC Phase-IV", images: [pf("08/bonfigliloli-1.jpg"), pf("08/bonfigliloli-2.jpg"), pf("08/bonfigliloli-3.jpg")] },
+  { name: "Sidel", location: "Chakan MIDC Phase-III", images: [pf("08/sidel-1.jpg"), pf("08/sidel-3.jpg"), pf("08/sidel-4.jpg")] },
+  { name: "Alltech Biotechnologies", location: "Nighoje, Chakan, Pune", images: [pf("07/alltech-1.jpg"), pf("07/alltech-2.jpg"), pf("07/alltech-3.jpg")] },
+  { name: "Eminence Equipments", location: "Chakan MIDC Phase-II", images: [pf("07/eminence-equipments-1.jpg"), pf("07/eminence-equipments-2.jpg"), pf("07/eminence-equipments-3.jpg")] },
+  { name: "Indo Allied Protein Foods", location: "Mahalunge, Chakan MIDC", images: [pf("08/Indo-Allied-Proetin-Foods-1.jpg"), pf("08/Indo-Allied-Proetin-Foods-2.jpg"), pf("08/Indo-Allied-Proetin-Foods-3.jpg")] },
+  { name: "Sthenos Composites", location: "Kuruli, Chakan MIDC Phase-III", images: [pf("08/sthenos-composites-1.jpg"), pf("08/sthenos-composites-2.jpg"), pf("08/sthenos-composites-3.jpg")] },
+  { name: "Global Space", location: "Chakan, Pune", images: [pf("07/global-space-1.jpg"), pf("07/global-space-2.jpg"), pf("07/global-space-3.jpg")] },
+  { name: "Varad Space", location: "Chakan, Pune", images: [pf("07/varad-space-1.jpg"), pf("07/varad-space-2.jpg"), pf("07/varad-space-3.jpg")] },
+  { name: "Aditya Polymers", location: "Bhamboli, Chakan MIDC Phase-II", images: [pf("08/aditya-polymers-1.jpg"), pf("08/aditya-polymers-2.jpg"), pf("08/aditya-polymers-3.jpg")] },
+  { name: "Shree Ganesh Logistics", location: "Kuruli, Chakan MIDC Phase-III", images: [pf("08/shree-ganesh-logistics-services-1.jpg"), pf("08/shree-ganesh-logistics-services-2.jpg"), pf("08/shree-ganesh-logistics-services-3.jpg")] },
+];
+
+export const landBankAcres = 126 + 46 + 35 + 11 + 4;
+
+export const mapView = { center: [18.95, 73.65] as [number, number], zoom: 9 };
 
 export const impact = {
   heading: "Responsible Development",

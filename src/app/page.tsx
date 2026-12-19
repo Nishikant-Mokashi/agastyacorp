@@ -13,6 +13,7 @@ import FrameworkTimeline from "@/components/FrameworkTimeline";
 import RotatingBadge from "@/components/RotatingBadge";
 import Parallax from "@/components/Parallax";
 import Reveal from "@/components/Reveal";
+import PortfolioGrid from "@/components/PortfolioGrid";
 import { SectionHeading } from "@/components/PageBanner";
 import { about, engageClosing, markets, principles, site } from "@/data/site";
 
@@ -152,6 +153,27 @@ export default function Home() {
       <section className="section grain relative overflow-hidden bg-navy-950">
         <div className="container-x relative z-[2]">
           <ParksNetwork />
+        </div>
+      </section>
+
+      {/* ── Industrial project portfolio ── */}
+      <section className="section">
+        <div className="container-x">
+          <div className="flex flex-col justify-between gap-8 lg:flex-row lg:items-end">
+            <SectionHeading
+              center={false}
+              className="!mb-0"
+              eyebrow="Portfolio"
+              title="Industrial projects in the Chakan belt"
+              subtitle="Selected facilities for manufacturers, engineering companies and logistics operators."
+            />
+            <Reveal delay={200}>
+              <Link href="/parks#portfolio" className="btn btn-outline shrink-0">View Portfolio</Link>
+            </Reveal>
+          </div>
+          <div className="mt-14">
+            <PortfolioGrid limit={6} />
+          </div>
         </div>
       </section>
 

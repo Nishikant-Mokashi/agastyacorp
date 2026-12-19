@@ -226,6 +226,14 @@ h2,
 .line-draw.is-visible {
   transform: scaleX(1);
 }
+.line-draw-y {
+  transform: scaleY(0);
+  transform-origin: top;
+  transition: transform 2.6s var(--ease-luxe);
+}
+.is-visible .line-draw-y {
+  transform: scaleY(1);
+}
 
 /* ── Keyframes ──────────────────────────────────────────── */
 @keyframes kenburns {
@@ -413,6 +421,15 @@ html[data-intro="seen"] .intro-curtain {
   animation: pulse-ring 2s ease-out infinite;
 }
 
+.map-pin[data-cat="Land Bank"] span,
+.map-pin[data-cat="Land Bank"]::before {
+  background: #4f8cff;
+}
+.map-pin[data-cat="Residential"] span,
+.map-pin[data-cat="Residential"]::before {
+  background: #2fbf8f;
+}
+
 /* ── Accessibility: reduced motion ──────────────────────── */
 @media (prefers-reduced-motion: reduce) {
   html {
@@ -420,7 +437,8 @@ html[data-intro="seen"] .intro-curtain {
   }
   .reveal,
   .mask-reveal::after,
-  .line-draw {
+  .line-draw,
+  .line-draw-y {
     opacity: 1 !important;
     transform: none !important;
     transition: none !important;

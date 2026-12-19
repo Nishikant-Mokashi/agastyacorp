@@ -7,6 +7,7 @@ import Reveal from "@/components/Reveal";
 import Parallax from "@/components/Parallax";
 import RotatingBadge from "@/components/RotatingBadge";
 import CtaBand from "@/components/CtaBand";
+import Journey from "@/components/Journey";
 import { about, images, principles, site } from "@/data/site";
 
 export const metadata: Metadata = { title: "About Us" };
@@ -63,6 +64,18 @@ export default function AboutPage() {
               </Reveal>
             ))}
           </div>
+        </div>
+      </section>
+
+      <section id="journey" className="section grain relative scroll-mt-28 overflow-hidden bg-navy-950">
+        <div className="container-x relative z-[2]">
+          <SectionHeading
+            light
+            eyebrow="Since 2002"
+            title="Our journey"
+            subtitle="Two decades in Chakan and Pune's industrial real estate market — from land transactions to industrial parks, construction and leasing."
+          />
+          <Journey />
         </div>
       </section>
 
